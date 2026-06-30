@@ -1,0 +1,476 @@
+
+html_content = '''<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Personal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .placeholder-text {
+            color: #a0aec0;
+            font-style: italic;
+            border-bottom: 2px dashed #cbd5e0;
+            display: inline;
+            padding: 0 4px;
+        }
+        
+        .placeholder-box {
+            background: repeating-linear-gradient(
+                45deg,
+                #f7fafc,
+                #f7fafc 10px,
+                #edf2f7 10px,
+                #edf2f7 20px
+            );
+            border: 2px dashed #cbd5e0;
+            border-radius: 12px;
+        }
+        
+        .section-card {
+            transition: all 0.3s ease;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .icon-circle {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .edit-hint {
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: #f5576c;
+            color: white;
+            font-size: 10px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+
+    <!-- Decorative floating shapes -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-white/10 rounded-full blur-3xl float-animation"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-pink-300/20 rounded-full blur-3xl float-animation" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-blue-300/20 rounded-full blur-3xl float-animation" style="animation-delay: 4s;"></div>
+    </div>
+
+    <div class="relative max-w-5xl mx-auto px-4 py-12">
+        
+        <!-- Header / Profile Hero -->
+        <div class="glass-card rounded-3xl p-8 md:p-12 mb-8 text-center relative overflow-hidden">
+
+            <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-purple-500 via-pink-500 to-red-500"></div>
+            
+            <!-- Profile Photo Placeholder -->
+            <div class="relative inline-block mb-6">
+                <div class="w-40 h-40 md:w-48 md:h-48 rounded-full placeholder-box mx-auto flex items-center justify-center">
+                    <i class="fas fa-camera text-4xl text-gray-400"><img src="imagen1.png"></i>
+                </div>
+                <div class="absolute bottom-2 right-2 w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white shadow-lg">
+                    <i class="fas fa-pen text-sm"></i>
+                </div>
+            </div>
+            
+            <!-- Name -->
+            <h1 class="text-4xl md:text-6xl font-extrabold text-gray-800 mb-2">
+                <span class="placeholder-text">[ JAIME SAAVEDRA ARANCIBIA ]</span>
+            </h1>
+            
+            <!-- Tagline / Profession -->
+            <p class="text-xl md:text-2xl text-gray-500 font-light mt-4">
+                <span class="placeholder-text">[ BASQUETBOLISTA]</span>
+            </p>
+            
+            <!-- Location -->
+            <div class="flex items-center justify-center gap-2 mt-4 text-gray-400">
+                <i class="fas fa-map-marker-alt text-pink-500"></i>
+                <span class="placeholder-text">[ SOPACHUY-SUCRE-BOLIVIA]</span>
+            </div>
+            
+            <!-- Social Links Placeholder -->
+            <div class="flex justify-center gap-4 mt-8">
+                <a href="#" class="w-12 h-12 rounded-full bg-gray-100 hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center text-gray-400 text-xl">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-gray-100 hover:bg-sky-500 hover:text-white transition-all flex items-center justify-center text-gray-400 text-xl">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-gray-100 hover:bg-pink-600 hover:text-white transition-all flex items-center justify-center text-gray-400 text-xl">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-gray-100 hover:bg-blue-700 hover:text-white transition-all flex items-center justify-center text-gray-400 text-xl">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-gray-100 hover:bg-gray-800 hover:text-white transition-all flex items-center justify-center text-gray-400 text-xl">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- About Me -->
+            <div class="section-card glass-card rounded-2xl p-6 md:p-8 relative">
+                <span class="edit-hint">Editar</span>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">ME GUSTA JUGAR BASQUET Y COCINAR, PERO LO QUE MAS ME GUSTA ES LEER</h2>
+                </div>
+                <div class="placeholder-box rounded-xl p-6 min-h-[120px] flex items-center justify-center">
+                    <p class="text-gray-400 text-center leading-relaxed">
+                        <i class="fas fa-pen-fancy mb-2 block text-2xl"></i>
+                        [ NACI EL 27-08-08, TENGO BUENOS PADRE Y AMIGOS Y YA VOY TERMINANDO UN SECUNDA CARRERA <br>
+                        ¿SOY ALGUIEN UN POCOC FLOJO PERO IGUAL ME GUSTA ÀPRENDER? ¿ME APASIONA LA LECTURA Y JUGAR BASKET? <br>
+                        ¿SOY ALGUIEN COMUN QUE NACIO EN UN PUEBLO ? ]
+                    </p>
+                </div>
+            </div>
+
+            <!-- Personal Info -->
+            <div class="section-card glass-card rounded-2xl p-6 md:p-8 relative">
+                <span class="edit-hint">Editar</span>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">EDAD 17, ALTURA 1.70m Y 30 CM EL FUCIL</h2>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 p-3 bg-white/50 rounded-xl">
+                        <i class="fas fa-birthday-cake text-pink-500 w-5"></i>
+                        <div>
+                            <span class="text-xs text-gray-400 uppercase font-semibold">27-08-08</span>
+                            <p class="placeholder-text">[ DD / MM / AAAA ]</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-3 bg-white/50 rounded-xl">
+                        <i class="fas fa-flag text-blue-500 w-5"></i>
+                        <div>
+                            <span class="text-xs text-gray-400 uppercase font-semibold">BOLIVIANA</span>
+                            <p class="placeholder-text">[ BOLIVIA]</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-3 bg-white/50 rounded-xl">
+                        <i class="fas fa-venus-mars text-purple-500 w-5"></i>
+                        <div>
+                            <span class="text-xs text-gray-400 uppercase font-semibold">GENERO</span>
+                            <p class="placeholder-text">[ Masculino ]</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-3 bg-white/50 rounded-xl">
+                        <i class="fas fa-envelope text-red-500 w-5"></i>
+                        <div>
+                            <span class="text-xs text-gray-400 uppercase font-semibold">Email</span>
+                            <p class="placeholder-text">[ tuemail@ejemplo.com ]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="section-card glass-card rounded-2xl p-6 md:p-8 relative">
+                <span class="edit-hint">Editar</span>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center text-white">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">Educación</h2>
+                </div>
+                <div class="space-y-4">
+                    <div class="border-l-4 border-purple-400 pl-4 py-2">
+                        <h3 class="font-bold text-gray-800 placeholder-text">[ MECANICA AUTOMOTRIZ]</h3>
+                        <p class="text-sm text-gray-500 placeholder-text">[ Nombre de la universidad / instituto ]</p>
+                        <span class="text-xs text-purple-500 font-semibold bg-purple-100 px-2 py-1 rounded-full mt-1 inline-block placeholder-text">[ Año inicio - Año fin ]</span>
+                    </div>
+                    <div class="border-l-4 border-pink-400 pl-4 py-2">
+                        <h3 class="font-bold text-gray-800 placeholder-text">[ Otro título o curso ]</h3>
+                        <p class="text-sm text-gray-500 placeholder-text">[ Institución ]</p>
+                        <span class="text-xs text-pink-500 font-semibold bg-pink-100 px-2 py-1 rounded-full mt-1 inline-block placeholder-text">[ Año ]</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="section-card glass-card rounded-2xl p-6 md:p-8 relative">
+                <span class="edit-hint">Editar</span>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center text-white">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">Habilidades</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="placeholder-box px-4 py-2 rounded-full text-sm text-gray-400">[ Habilidad 1 ]</span>
+                    <span class="placeholder-box px-4 py-2 rounded-full text-sm text-gray-400">[ Habilidad 2 ]</span>
+                    <span class="placeholder-box px-4 py-2 rounded-full text-sm text-gray-400">[ Habilidad 3 ]</span>
+                    <span class="placeholder-box px-4 py-2 rounded-full text-sm text-gray-400">[ Habilidad 4 ]</span>
+                    <span class="placeholder-box px-4 py-2 rounded-full text-sm text-gray-400">[ Habilidad 5 ]</span>
+                    <span class="placeholder-box px-4 py-2 rounded-full text-sm text-gray-400">[ Habilidad 6 ]</span>
+                </div>
+                
+                <div class="mt-6 space-y-3">
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-sm font-medium text-gray-600 placeholder-text">[ Idioma / Skill ]</span>
+                            <span class="text-sm text-gray-400">[ 0-100% ]</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-2.5 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-sm font-medium text-gray-600 placeholder-text">[ Idioma / Skill ]</span>
+                            <span class="text-sm text-gray-400">[ 0-100% ]</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-gradient-to-r from-blue-500 to-cyan-500 h-2.5 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-sm font-medium text-gray-600 placeholder-text">[ Idioma / Skill ]</span>
+                            <span class="text-sm text-gray-400">[ 0-100% ]</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-gradient-to-r from-green-500 to-emerald-500 h-2.5 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience / Work -->
+            <div class="section-card glass-card rounded-2xl p-6 md:p-8 relative md:col-span-2">
+                <span class="edit-hint">Editar</span>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">Experiencia</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-white/60 rounded-xl p-5 border border-white">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-12 h-12 rounded-lg placeholder-box flex items-center justify-center">
+                                <i class="fas fa-building text-gray-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-800 placeholder-text">[ Puesto / Cargo ]</h3>
+                                <p class="text-sm text-gray-500 placeholder-text">[ Nombre de la empresa ]</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2 placeholder-text">[ Describe tus responsabilidades y logros en este puesto... ]</p>
+                        <span class="text-xs text-indigo-500 font-semibold mt-2 inline-block placeholder-text">[ Fecha inicio - Fecha fin ]</span>
+                    </div>
+                    <div class="bg-white/60 rounded-xl p-5 border border-white">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-12 h-12 rounded-lg placeholder-box flex items-center justify-center">
+                                <i class="fas fa-building text-gray-400"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-800 placeholder-text">[ Puesto / Cargo anterior ]</h3>
+                                <p class="text-sm text-gray-500 placeholder-text">[ Nombre de la empresa ]</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2 placeholder-text">[ Describe tus responsabilidades y logros... ]</p>
+                        <span class="text-xs text-indigo-500 font-semibold mt-2 inline-block placeholder-text">[ Fecha inicio - Fecha fin ]</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hobbies & Interests -->
+            <div class="section-card glass-card rounded-2xl p-6 md:p-8 relative">
+                <span class="edit-hint">Editar</span>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center text-white">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">Pasatiempos</h2>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white/60 rounded-xl p-4 text-center hover:bg-white transition-all">
+                        <i class="fas fa-music text-2xl text-pink-500 mb-2"></i>
+                        <p class="text-sm font-medium text-gray-700 placeholder-text">[ Música ]</p>
+                    </div>
+                    <div class="bg-white/60 rounded-xl p-4 text-center hover:bg-white transition-all">
+                        <i class="fas fa-book text-2xl text-blue-500 mb-2"></i>
+                        <p class="text-sm font-medium text-gray-700 placeholder-text">[ Lectura ]</p>
+                    </div>
+                    <div class="bg-white/60 rounded-xl p-4 text-center hover:bg-white transition-all">
+                        <i class="fas fa-plane text-2xl text-green-500 mb-2"></i>
+                        <p class="text-sm font-medium text-gray-700 placeholder-text">[ Viajes ]</p>
+                    </div>
+                    <div class="bg-white/60 rounded-xl p-4 text-center hover:bg-white transition-all">
+                        <i class="fas fa-camera text-2xl text-purple-500 mb-2"></i>
+                        <p class="text-sm font-medium text-gray-700 placeholder-text">[ Fotografía ]</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Favorite Quote -->
+            <div class="section-card glass-card rounded-2xl p-6 md:p-8 relative">
+                <span class="edit-hint">Editar</span>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-white">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">Frase Favorita</h2>
+                </div>
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 border-l-4 border-purple-500">
+                    <i class="fas fa-quote-left text-3xl text-purple-300 mb-3 block"></i>
+                    <p class="text-lg text-gray-700 italic leading-relaxed placeholder-text">
+                        [ Escribe aquí tu frase favorita o lema de vida... ]
+                    </p>
+                    <p class="text-right text-sm text-gray-500 mt-4 font-semibold placeholder-text">
+                        — [ Autor de la frase ]
+                    </p>
+                </div>
+            </div>
+
+            <!-- Goals / Dreams -->
+            <div class="section-card glass-card rounded-2xl p-6 md:p-8 relative md:col-span-2">
+                <span class="edit-hint">Editar</span>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center text-white">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">Metas y Sueños</h2>
+                </div>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-white/60 rounded-xl p-5 text-center border-t-4 border-purple-500">
+                        <div class="w-14 h-14 rounded-full bg-purple-100 flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-bullseye text-2xl text-purple-600"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2 placeholder-text">[ Meta corto plazo ]</h4>
+                        <p class="text-sm text-gray-500 placeholder-text">[ Describe tu objetivo a 1-2 años... ]</p>
+                    </div>
+                    <div class="bg-white/60 rounded-xl p-5 text-center border-t-4 border-pink-500">
+                        <div class="w-14 h-14 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-mountain text-2xl text-pink-600"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2 placeholder-text">[ Meta mediano plazo ]</h4>
+                        <p class="text-sm text-gray-500 placeholder-text">[ Describe tu objetivo a 5 años... ]</p>
+                    </div>
+                    <div class="bg-white/60 rounded-xl p-5 text-center border-t-4 border-cyan-500">
+                        <div class="w-14 h-14 rounded-full bg-cyan-100 flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-star text-2xl text-cyan-600"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2 placeholder-text">[ Meta largo plazo ]</h4>
+                        <p class="text-sm text-gray-500 placeholder-text">[ Describe tu sueño de vida... ]</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery Placeholder -->
+            <div class="section-card glass-card rounded-2xl p-6 md:p-8 relative md:col-span-2">
+                <span class="edit-hint">Editar</span>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-400 to-orange-400 flex items-center justify-center text-white">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">Galería de Momentos</h2>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <div class="aspect-square rounded-xl placeholder-box flex flex-col items-center justify-center">
+                        <i class="fas fa-image text-3xl text-gray-300 mb-2"></i>
+                        <span class="text-xs text-gray-400">[ Foto 1 ]</span>
+                    </div>
+                    <div class="aspect-square rounded-xl placeholder-box flex flex-col items-center justify-center">
+                        <i class="fas fa-image text-3xl text-gray-300 mb-2"></i>
+                        <span class="text-xs text-gray-400">[ Foto 2 ]</span>
+                    </div>
+                    <div class="aspect-square rounded-xl placeholder-box flex flex-col items-center justify-center">
+                        <i class="fas fa-image text-3xl text-gray-300 mb-2"></i>
+                        <span class="text-xs text-gray-400">[ Foto 3 ]</span>
+                    </div>
+                    <div class="aspect-square rounded-xl placeholder-box flex flex-col items-center justify-center">
+                        <i class="fas fa-image text-3xl text-gray-300 mb-2"></i>
+                        <span class="text-xs text-gray-400">[ Foto 4 ]</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Contact Section -->
+        <div class="mt-8 glass-card rounded-2xl p-8 text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-red-500"></div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">¿Quieres contactarme?</h2>
+            <p class="text-gray-500 mb-6">Estoy abierto a nuevas oportunidades y conexiones.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="mailto:" class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all">
+                    <i class="fas fa-envelope mr-2"></i>
+                    <span class="placeholder-text">[ tuemail@ejemplo.com ]</span>
+                </a>
+                <a href="tel:" class="px-6 py-3 bg-white text-gray-700 border-2 border-gray-200 rounded-full font-semibold hover:border-purple-500 hover:text-purple-600 transition-all">
+                    <i class="fas fa-phone mr-2"></i>
+                    <span class="placeholder-text">[ +00 000 000 000 ]</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-12 pb-8">
+            <p class="text-white/60 text-sm">
+                <i class="fas fa-code mr-1"></i> Página personal creada con ❤️ | 
+                <span class="placeholder-text">[ Tu nombre ]</span> — 
+                <span class="placeholder-text">[ Año ]</span>
+            </p>
+        </footer>
+
+    </div>
+
+</body>
+</html>'''
+
+with open('/mnt/agents/output/perfil_personal.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("Archivo guardado exitosamente")
+print(f"Tamaño: {len(html_content)} caracteres")
